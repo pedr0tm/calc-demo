@@ -41,7 +41,7 @@ jobs:
 
             const failed = await page.locator(".jasmine-failed").count();
             if (failed > 0) {
-              const logs = await page.locator(".jasmine-summary .jasmine-failed").textContent();
+              const logs = await page.locator(".jasmine-summary .jasmine-failed").allTextContents();
               throw new Error("Testes falharam:\n" + logs);
             }
           });
